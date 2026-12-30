@@ -3,436 +3,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lihaz Ahmad — BS Artificial Intelligence</title>
+<title>Lihaz Ahmad — AI Video, Creative Technology & Machine Learning</title>
+<meta name="description" content="Lihaz Ahmad creates AI-powered videos, digital advertising, creative visuals and machine-learning solutions. AI video production, short-form editing, AI ads and ML research.">
 <link rel="canonical" href="https://lihaz.me/">
-  <link rel="icon" href="logo-4k.jpg">
-  <meta name="theme-color" content="#0b0f1a">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Lihaz Ahmad — BS Artificial Intelligence">
-  <meta property="og:description" content="AI student, video creator, and freelance short-form video editor. Portfolio, certificates, and selected work.">
-  <meta property="og:url" content="https://lihaz.me/">
-  <meta property="og:image" content="https://lihaz.me/logo-4k.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="description" content="Lihaz Ahmad — BS Artificial Intelligence student at Bacha Khan University Charsadda. Portfolio, certificates, and academic record.">
+<meta name="theme-color" content="#07090D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Lihaz Ahmad — AI Video & Machine Learning">
+<meta property="og:description" content="AI-powered videos, advertising experiences, creative visuals and machine-learning solutions.">
+<meta property="og:url" content="https://lihaz.me/">
+<meta property="og:image" content="https://lihaz.me/logo-4k.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo-4k.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Lihaz Ahmad","url":"https://lihaz.me/","jobTitle":"AI Video Producer and Machine Learning Developer","alumniOf":{"@type":"CollegeOrUniversity","name":"Bacha Khan University Charsadda"},"sameAs":["https://github.com/Lihaz-coder","https://www.linkedin.com/in/lihaz-ahmad-354068325","https://www.youtube.com/@WildHeartsStoriesOfficial"]}
+</script>
 </head>
 <body>
-
-<!-- signal rail : scroll progress + section index (signature element) -->
-<div class="signal-rail" aria-hidden="true">
-  <div class="signal-track"><div class="signal-fill" id="signalFill"></div></div>
-</div>
-
-<canvas id="netbg"></canvas>
-
-<header>
-  <nav class="wrap">
-    <a class="brand" href="#top">
-      <span class="mark"><img src="logo-4k.jpg" alt="Lihaz Ahmad logo"></span>
-      <span class="brandtext">LIHAZ<span class="brandsuffix">.me</span></span>
-    </a>
-    <div class="navlinks" id="navlinks">
-      <a href="#about" data-nav>About</a>
-      <a href="#education" data-nav>Education</a>
-      <a href="#experience" data-nav>Experience</a>
-      <a href="#skills" data-nav>Skills</a>
-      <a href="#certificates" data-nav>Certificates</a>
-      <a href="#dashboard" data-nav>Dashboard</a>
-      <a href="#projects" data-nav>Projects</a>
-      <a href="#services" data-nav>Services</a>
-      <a href="#contact" data-nav>Contact</a>
-    </div>
-    <div class="navright">
-      <a href="#contact" class="btn btn-primary btn-nav">Let's talk</a>
-      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="header" id="header">
+  <a class="brand" href="#home" aria-label="Lihaz Ahmad home"><img src="logo-4k.jpg" alt="" width="38" height="38"><span>LIHAZ<span class="dot">.me</span></span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
   </nav>
+  <a class="btn btn-primary btn-small" href="#contact" data-service="General project inquiry">Hire Me</a>
+  <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
 </header>
-
-<!-- mobile menu -->
-<div id="mobileMenu" class="mobile-menu">
-  <div class="mobile-menu-inner">
-    <a href="#about">About</a>
-    <a href="#education">Education</a>
-    <a href="#experience">Experience</a>
-    <a href="#skills">Skills</a>
-    <a href="#certificates">Certificates</a>
-    <a href="#dashboard">Dashboard</a>
-    <a href="#projects">Projects</a>
-    <a href="#services">Services</a>
-        <a href="#channels">Channels</a>
-    <a href="#contact">Contact</a>
-  </div>
+<div class="mobileMenu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+  <button class="menuClose" id="menuClose" aria-label="Close menu">✕</button>
+  <nav aria-label="Mobile">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+    <a class="btn btn-primary" href="#contact">Hire Me</a>
+  </nav>
 </div>
 
-<!-- HERO -->
-<section class="hero" id="top">
-  <div class="wrap">
-    <div class="heroGrid">
-      <div class="reveal show">
-        <div class="eyebrow"><span class="ping"></span> BS Artificial Intelligence · 6th Semester Complete</div>
-        <h1>Lihaz Ahmad<br><span class="grad">builds with AI.</span></h1>
-        <p class="sub typing-line"><span class="typing-prefix">I'm a</span><span class="typing-text" id="typingText"></span><span class="typing-cursor">|</span></p>
-        <p class="sub-body">I build AI video, short-form content, and machine-learning projects — from cinematic animal stories to healthcare AI research.</p>
-        <p class="uni">Currently at <b>Bacha Khan University Charsadda</b> · Charsadda, Khyber Pakhtunkhwa, Pakistan</p>
-        <div class="herobtns">
-          <a href="#services" class="btn btn-primary">Work With Me <span class="arrow">→</span></a>
-          <a href="#projects" class="btn btn-ghost">View Projects</a>
-          <a href="#contact" class="btn btn-ghost">Contact Me</a>
-          <a href="https://www.youtube.com/@WildHeartsStoriesOfficial" target="_blank" rel="noopener" class="btn btn-youtube"><i class="fa-brands fa-youtube"></i> Wild Hearts Stories</a>
-        </div>
-        <div class="heroMeta reveal show">
-          <div class="metaCard"><span>Program</span><strong>BS Artificial Intelligence</strong></div>
-          <div class="metaCard"><span>Archive</span><strong id="certArchiveCount">3 verified certificates</strong></div>
-          <div class="metaCard"><span>Location</span><strong>Charsadda, KP, Pakistan</strong></div>
-        </div>
+<main id="main">
+<section class="hero" id="home">
+  <canvas id="neural" aria-hidden="true"></canvas>
+  <div class="wrap heroGrid">
+    <div class="heroText">
+      <p class="kicker">Lihaz Ahmad · BS Artificial Intelligence</p>
+      <h1>Building the Future with <span class="grad">AI, Creative Technology</span> &amp; Intelligent Digital Experiences.</h1>
+      <p class="lead">I create AI-powered videos, digital advertising experiences, creative visuals, and machine-learning solutions that help ideas become reality.</p>
+      <div class="chips"><span>AI Video</span><span>Machine Learning</span><span>Creative Design</span><span>Short-Form Editing</span></div>
+      <div class="heroBtns">
+        <a class="btn btn-primary" href="#projects">Explore My Work</a>
+        <a class="btn btn-outline" href="#contact" data-service="General project inquiry">Hire Me</a>
+        <a class="btn btn-youtube" href="https://www.youtube.com/@WildHeartsStoriesOfficial" target="_blank" rel="noopener">▶ Wild Hearts Stories</a>
       </div>
-      <div class="heroVisual reveal show">
-        <div class="idcard">
-          <div class="idcard-glow"></div>
-          <div class="idcard-shine"></div>
-          <div class="photo">
-            <img src="1111.jpeg" alt="Lihaz Ahmad portrait">
-          </div>
-          <h3>Lihaz Ahmad</h3>
-          <div class="role">BS Artificial Intelligence</div>
-          <div class="idrow"><span>Status</span><span>6th Semester Completed</span></div>
-          <div class="idrow"><span>University</span><span>Bacha Khan Univ. Charsadda</span></div>
-          <div class="idrow"><span>Location</span><span>Charsadda, KP, Pakistan</span></div>
-          <div class="idrow"><span>Certificates</span><span id="certCountId">3 Verified</span></div>
-          <div class="idrow"><span>Focus</span><span>AI · Data Analytics · ML</span></div>
-        </div>
-      </div>
+      <p class="heroMeta">Bacha Khan University Charsadda · Charsadda, Khyber Pakhtunkhwa, Pakistan</p>
     </div>
-  </div>
-  <div class="scroll-cue" aria-hidden="true"><span></span>scroll</div>
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-  <div class="wrap">
-    <div class="kicker">01 / About</div>
-    <h2 class="sectitle reveal">The person behind the model</h2>
-    <div class="aboutGrid">
-      <div class="reveal">
-        <p>I'm an Artificial Intelligence undergraduate at Bacha Khan University Charsadda, currently past the halfway mark of my degree. My interest in AI didn't start in a classroom — it started with curiosity about how machines learn to make decisions, and it's kept me building ever since.</p>
-        <p>Alongside my coursework, I've completed independent training in data analytics, business intelligence, and applied AI fundamentals — stacking practical, verifiable skills on top of my academic foundation.</p>
-        <p>My goal is straightforward: become an AI practitioner capable of building systems that are useful, explainable, and grounded in real data — while contributing to a growing tech ecosystem in Khyber Pakhtunkhwa.</p>
-      </div>
-      <div class="statgrid reveal">
-        <div class="statcard"><div class="num">6th</div><div class="lbl">Semester completed, BS AI</div></div>
-        <div class="statcard"><div class="num">3+</div><div class="lbl">Verified certifications</div></div>
-        <div class="statcard"><div class="num">722</div><div class="lbl">/1100 — Intermediate (Grade B)</div></div>
-        <div class="statcard"><div class="num">2025</div><div class="lbl">Year of latest certification</div></div>
+    <div class="heroCard tilt">
+      <img src="1111.jpeg" alt="Portrait of Lihaz Ahmad" width="420" height="520">
+      <div class="heroCardBody">
+        <strong>Lihaz Ahmad</strong>
+        <span>AI Video · ML · Creative Technology</span>
+        <div class="status"><i></i> Available for freelance projects</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- EDUCATION -->
-<section id="education" class="alt">
-  <div class="wrap">
-    <div class="kicker">02 / Education</div>
-    <h2 class="sectitle reveal">Academic timeline</h2>
-    <p class="secintro reveal">From secondary school in Charsadda to an Artificial Intelligence degree — every stage, documented.</p>
-    <div class="timeline">
-      <div class="titem active reveal">
-        <div class="tdate">2024 — PRESENT</div>
-        <h4>BS Artificial Intelligence</h4>
-        <div class="tsub">Bacha Khan University Charsadda (BKUC) · Charsadda, KP</div>
-        <span class="tbadge">6th Semester Completed</span>
-        <span class="tbadge">In Progress</span>
-      </div>
-      <div class="titem reveal">
-        <div class="tdate">2021 — 2023</div>
-        <h4>Higher Secondary School Certificate (HSSC) — Pre-Engineering</h4>
-        <div class="tsub">Govt. Degree College Badragga, Malakand · BISE Malakand</div>
-        <span class="tbadge">722 / 1100 marks</span>
-        <span class="tbadge">Grade B</span>
-      </div>
-      <div class="titem reveal">
-        <div class="tdate">2020 — 2021</div>
-        <h4>Secondary School Certificate (SSC) — Science</h4>
-        <div class="tsub">Govt. High School Landi Shah, Charsadda · BISE Peshawar</div>
-        <span class="tbadge">688 / 1100 marks</span>
-        <span class="tbadge">Grade B · "Very Good"</span>
-      </div>
+<section id="about"><div class="wrap">
+  <p class="kicker">About</p><h2>Creative technologist, AI student, storyteller.</h2>
+  <div class="twoCol">
+    <p class="lead">I am a BS Artificial Intelligence student at Bacha Khan University Charsadda (6th semester completed) who builds at the meeting point of machine learning and cinematic storytelling. I produce original AI animal movies for my YouTube channel Wild Hearts Stories, edit short-form content for Reels, TikTok and Shorts, design AI advertising visuals, and research clinical machine learning with reproducible experiments.</p>
+    <div class="focusGrid">
+      <span>Artificial Intelligence</span><span>Machine Learning</span><span>AI Video Production</span><span>Digital Content</span><span>Video Editing</span><span>AI Advertising</span><span>Data Analysis</span><span>Technical Research</span>
     </div>
   </div>
-</section>
+</div></section>
 
-<!-- EXPERIENCE / TRAINING -->
-<section id="experience">
-  <div class="wrap">
-    <div class="kicker">03 / Experience</div>
-    <h2 class="sectitle reveal">Training & applied learning</h2>
-    <p class="secintro reveal">I'm early in my career — no employer history yet — but here's the hands-on training I've completed outside the classroom, in the order it happened.</p>
-    <div class="timeline">
-      <div class="titem active reveal">
-        <div class="tdate">AUG — DEC 2025</div>
-        <h4>Data Analytics and Business Intelligence Training</h4>
-        <div class="tsub">DigiSkills.pk · Ignite National Technology Fund / Virtual University of Pakistan</div>
-        <span class="tbadge">DSTP 3.0 · Batch 01</span>
-        <span class="tbadge">Certificate ID: 4CB3MRXMK</span>
+<section id="services" class="alt"><div class="wrap">
+  <p class="kicker">Services</p><h2>What I can build for you</h2>
+  <div class="cardGrid" id="serviceGrid"></div>
+</div></section>
+
+<section id="projects"><div class="wrap">
+  <p class="kicker">Projects</p><h2>Selected work</h2>
+  <div class="filters" role="group" aria-label="Project filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="video">AI Video</button>
+    <button class="filter" data-filter="research">Research</button>
+    <button class="filter" data-filter="web">Web</button>
+  </div>
+  <div class="cardGrid" id="projectGrid"></div>
+  <p class="empty" id="projectEmpty" hidden>No projects in this category yet.</p>
+</div></section>
+
+<section id="skills" class="alt"><div class="wrap">
+  <p class="kicker">Skills</p><h2>Tools I work with</h2>
+  <div class="cardGrid" id="skillGrid"></div>
+  <p style="text-align:center;margin-top:36px"><a class="btn btn-youtube" href="https://www.youtube.com/@WildHeartsStoriesOfficial" target="_blank" rel="noopener">▶ See my AI video skills on YouTube</a></p>
+</div></section>
+
+<section id="research"><div class="wrap">
+  <p class="kicker">Research</p><h2>Machine-learning research</h2>
+  <article class="wideCard tilt">
+    <span class="tag">Ongoing research</span>
+    <h3>Healthcare AI — Clinical Prediction, Calibration &amp; Explainability</h3>
+    <p><strong>Objective:</strong> study how reliably machine-learning models predict clinical outcomes, how well their probabilities are calibrated, and how stable their explanations are.</p>
+    <p><strong>Method:</strong> reproducible Google Colab experiments on public clinical datasets, comparing established models with careful validation, calibration analysis and explainability checks.</p>
+    <p><strong>Tools:</strong> Python, scikit-learn, CatBoost, Google Colab.</p>
+    <p class="note">Research models are not clinically validated and are not intended for medical decisions. No publication or performance claim is made.</p>
+  </article>
+</div></section>
+
+<section id="certificates" class="alt"><div class="wrap">
+  <p class="kicker">Certificates</p><h2>Verified learning</h2>
+  <label style="max-width:420px;margin-bottom:28px">Search certificates<input id="certSearch" type="search" placeholder="Search by title or organization"></label><div class="cardGrid" id="certGrid"></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <p class="kicker">Process</p><h2>How I work</h2>
+  <ol class="timeline">
+    <li><strong>Discover</strong><span>We clarify your goal, audience and the result you need.</span></li>
+    <li><strong>Plan</strong><span>I propose the concept, format and deliverables for your approval.</span></li>
+    <li><strong>Create</strong><span>I produce the video, visuals or prototype with care and quality checks.</span></li>
+    <li><strong>Review</strong><span>You review the work and request refinements.</span></li>
+    <li><strong>Deliver</strong><span>You receive the final files, ready to publish.</span></li>
+  </ol>
+</div></section>
+
+
+<section id="education"><div class="wrap">
+<p class="kicker">Education</p><h2>Academic timeline</h2>
+<div class="cardGrid">
+<article class="card tilt reveal"><p class="meta">2024 — Present</p><h3>BS Artificial Intelligence</h3><p>Bacha Khan University Charsadda · 6th Semester Completed · In Progress</p></article>
+<article class="card tilt reveal"><p class="meta">2021 — 2023</p><h3>HSSC — Pre-Engineering</h3><p>Govt. Degree College Badragga, Malakand · BISE Malakand · 722/1100 · Grade B</p></article>
+<article class="card tilt reveal"><p class="meta">2020 — 2021</p><h3>SSC — Science</h3><p>Govt. High School Landi Shah, Charsadda · BISE Peshawar · 688/1100 · Grade B</p></article>
+</div></div></section>
+
+<section id="experience" class="alt"><div class="wrap">
+<p class="kicker">Experience</p><h2>Training &amp; applied learning</h2>
+<p class="lead" style="margin-bottom:32px">Early in my career — no employer history yet — with hands-on training completed outside the classroom.</p>
+<div class="cardGrid">
+<article class="card tilt reveal"><p class="meta">Aug — Dec 2025</p><h3>Data Analytics &amp; Business Intelligence</h3><p>DigiSkills.pk · Ignite / Virtual University of Pakistan · DSTP 3.0 Batch 01</p></article>
+<article class="card tilt reveal"><p class="meta">Jul 2025</p><h3>Elements of AI</h3><p>University of Helsinki × MinnaLearn — 2 ECTS, completed with certificate</p></article>
+<article class="card tilt reveal"><p class="meta">Aug 2025</p><h3>AI for Beginners</h3><p>HP LIFE / HP Foundation — AI concepts, data, ethics</p></article>
+</div>
+<p style="margin-top:28px;color:var(--muted)">Looking for my first internship or research assistantship — see <a href="#contact">Contact</a>.</p>
+</div></section>
+
+<section id="dashboard"><div class="wrap">
+<p class="kicker">Snapshot</p><h2>Progress dashboard</h2>
+<div class="cardGrid">
+<article class="card tilt reveal"><h3>🎓 BS AI</h3><p>6th semester completed at Bacha Khan University Charsadda</p></article>
+<article class="card tilt reveal"><h3>📜 5 Certificates</h3><p>Elements of AI, HP LIFE, and three DigiSkills.pk programs</p></article>
+<article class="card tilt reveal"><h3>🐘 Wild Hearts Stories</h3><p>Original cinematic AI animal movies publishing on YouTube</p></article>
+<article class="card tilt reveal"><h3>🧠 Healthcare AI</h3><p>Ongoing independent ML research, reproducible in Colab</p></article>
+</div></div></section>
+
+<section id="achievements" class="alt"><div class="wrap">
+<p class="kicker">Achievements</p><h2>Milestones</h2>
+<div class="cardGrid">
+<article class="card tilt reveal"><h3>🎓 BS AI — 6th Semester</h3><p>Completed at Bacha Khan University Charsadda</p></article>
+<article class="card tilt reveal"><h3>🧠 Elements of AI</h3><p>University of Helsinki / MinnaLearn, 2 ECTS</p></article>
+<article class="card tilt reveal"><h3>📊 Data Analytics &amp; BI</h3><p>DigiSkills.pk training program, 2025</p></article>
+<article class="card tilt reveal"><h3>🤖 AI for Beginners</h3><p>HP LIFE certification, 2025</p></article>
+<article class="card tilt reveal"><h3>🏅 Grade B — HSSC</h3><p>722/1100, Govt. Degree College Badragga</p></article>
+</div></div></section>
+
+<section id="faq"><div class="wrap">
+<p class="kicker">FAQ</p><h2>Common questions</h2>
+<div class="cardGrid">
+<article class="card tilt reveal"><h3>What services do you offer?</h3><p>AI video production, short-form editing, AI advertising visuals, and machine-learning projects.</p></article>
+<article class="card tilt reveal"><h3>How do I start a project?</h3><p>Use the contact form or WhatsApp with your goal and timeline — I reply personally.</p></article>
+<article class="card tilt reveal"><h3>Where can I see your work?</h3><p>Wild Hearts Stories on YouTube and the projects section above.</p></article>
+</div></div></section>
+
+<section id="contact" class="alt"><div class="wrap">
+  <p class="kicker">Contact</p><h2>Let’s build something memorable.</h2>
+  <div class="contactGrid">
+    <div>
+      <p class="lead">Tell me about your project — a video, an ad, a channel, or an ML idea. I reply personally.</p>
+      <div class="contactBtns">
+        <a class="btn btn-whatsapp" href="https://wa.me/923479253967" target="_blank" rel="noopener">WhatsApp Me</a>
+        <a class="btn btn-outline" href="mailto:jsbbzbnx@gmail.com">Email Me</a>
+        <button class="btn btn-outline" id="copyEmail" type="button">Copy Email</button>
       </div>
-      <div class="titem reveal">
-        <div class="tdate">JUL 2025</div>
-        <h4>Elements of AI</h4>
-        <div class="tsub">University of Helsinki × MinnaLearn — 2 ECTS online course</div>
-        <span class="tbadge">Completed with certificate</span>
-      </div>
-      <div class="titem reveal">
-        <div class="tdate">AUG 2025</div>
-        <h4>AI for Beginners</h4>
-        <div class="tsub">HP LIFE / HP Foundation online course</div>
-        <span class="tbadge">AI concepts, data, ethics</span>
+      <p class="note">Your form details are used only to reply to your inquiry. They are never sold or shared.</p>
+      <div class="socials">
+        <a href="https://github.com/Lihaz-coder" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/lihaz-ahmad-354068325" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="https://www.youtube.com/@WildHeartsStoriesOfficial" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@lihazahmad4000" target="_blank" rel="noopener">TikTok</a><a href="https://www.facebook.com/share/1GE2CSxAS5/" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/ai_prompting_master" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
-    <p class="tnote">Looking for my first internship or research assistantship — see <a href="#contact">Contact</a>.</p>
+    <form id="contactForm" novalidate>
+      <label>Name<input name="name" required maxlength="100" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="254" autocomplete="email"></label>
+      <label>Service of interest
+        <select name="service" id="serviceSelect">
+          <option>General project inquiry</option><option>AI Video Production</option><option>Video Editing</option><option>AI Advertising &amp; Visual Design</option><option>AI &amp; Machine Learning</option>
+        </select></label>
+      <label>Subject<input name="subject" required maxlength="150"></label>
+      <label>Message<textarea name="message" required maxlength="5000" rows="5"></textarea></label>
+      <input name="company" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn btn-primary" type="submit" id="submitBtn">Send Message</button>
+      <p class="formStatus" id="formStatus" role="status" aria-live="polite"></p>
+    </form>
   </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="alt">
-  <div class="wrap">
-    <div class="kicker">04 / Skills</div>
-    <h2 class="sectitle reveal">What I work with</h2>
-    <div class="skillGrid">
-      <div class="skillcol reveal">
-        <h4>Technical</h4>
-        <div class="skillrow"><div class="top"><span>Python</span><span>72%</span></div><div class="track"><div class="fill" data-w="72"></div></div></div>
-        <div class="skillrow"><div class="top"><span>Artificial Intelligence Fundamentals</span><span>78%</span></div><div class="track"><div class="fill" data-w="78"></div></div></div>
-        <div class="skillrow"><div class="top"><span>Machine Learning</span><span>60%</span></div><div class="track"><div class="fill" data-w="60"></div></div></div>
-        <div class="skillrow"><div class="top"><span>Generative AI</span><span>55%</span></div><div class="track"><div class="fill" data-w="55"></div></div></div>
-        <div class="skillrow"><div class="top"><span>Data Analytics & BI</span><span>70%</span></div><div class="track"><div class="fill" data-w="70"></div></div></div>
-      </div>
-      <div class="skillcol reveal">
-        <h4>Working with</h4>
-        <div class="tagcloud">
-          <span class="tag">Elements of AI</span>
-          <span class="tag">Business Intelligence</span>
-          <span class="tag">Freelancing Basics</span>
-          <span class="tag">Problem Solving</span>
-          <span class="tag">Communication</span>
-          <span class="tag">Research</span>
-          <span class="tag">Presentation</span>
-          <span class="tag">Digital Skills</span>
-        </div>
-        <h4 class="tagheading">Certified in</h4>
-        <div class="tagcloud">
-          <span class="tag tag-accent">DigiSkills.pk — DSTP 3.0</span>
-          <span class="tag tag-accent">HP LIFE</span>
-          <span class="tag tag-accent">University of Helsinki / MinnaLearn</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICATES -->
-<div class="wrap" style="text-align:center;padding-bottom:70px"><p style="color:var(--muted);margin-bottom:16px">See my AI video skills in action on YouTube</p><a href="https://www.youtube.com/@WildHeartsStoriesOfficial" target="_blank" rel="noopener" class="btn btn-youtube"><i class="fa-brands fa-youtube"></i> Wild Hearts Stories</a></div>
-<section id="certificates">
-  <div class="wrap">
-    <div class="kicker">05 / Archive</div>
-    <h2 class="sectitle reveal">Certificates & documents</h2>
-    <p class="secintro reveal">A living, filterable archive. New certificates get added here as they're earned — no redesign required.</p>
-
-    <div class="certToolbar reveal">
-      <div class="searchbox"><input type="text" id="certSearch" placeholder="Search certificates…"></div>
-      <div class="filters" id="certFilters"></div>
-    </div>
-
-    <div class="certGrid" id="certGrid"></div>
-  </div>
-</section>
-
-<!-- DASHBOARD -->
-<section id="dashboard" class="alt">
-  <div class="wrap">
-    <div class="kicker">06 / Snapshot</div>
-    <h2 class="sectitle reveal">Progress dashboard</h2>
-    <p class="secintro reveal">A live-updating summary of where things stand — pulled from the same data that powers the sections above.</p>
-    <div class="statgrid dashgrid reveal" id="dashGrid"></div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-  <div class="wrap">
-    <div class="kicker">07 / Projects</div>
-    <h2 class="sectitle reveal">Selected work</h2>
-    <p class="secintro reveal">Projects will populate here as they ship. This slot is wired to grow with the portfolio.</p>
-    <div class="projGrid" id="projGrid"></div>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section id="services">
-  <div class="wrap">
-    <div class="kicker">Services</div>
-    <h2 class="sectitle reveal">What I can build for you</h2>
-    <p class="sub-body reveal">Short-form video and AI content for brands and creators, made with a storyteller's eye and an AI student's toolkit.</p>
-    <div class="serviceGrid">
-      <article class="serviceCard reveal"><div class="serviceIcon"><i class="fa-solid fa-clapperboard"></i></div><h3>Short-Form Video Editing</h3><p>Reels, TikTok, and YouTube Shorts edited for retention — strong hooks, clean captions, and pacing that keeps viewers watching.</p></article>
-      <article class="serviceCard reveal"><div class="serviceIcon"><i class="fa-solid fa-bullhorn"></i></div><h3>AI Ad Videos</h3><p>Product and brand ads created with AI video tools, designed to stop the scroll in the first three seconds.</p></article>
-      <article class="serviceCard reveal"><div class="serviceIcon"><i class="fa-solid fa-wand-magic-sparkles"></i></div><h3>AI Visuals &amp; Thumbnails</h3><p>Eye-catching thumbnails, posters, and social visuals matched to your channel or brand identity.</p></article>
-      <article class="serviceCard reveal"><div class="serviceIcon"><i class="fa-solid fa-brain"></i></div><h3>AI &amp; Data Projects</h3><p>Machine-learning prototypes and data analysis in Python, with clear, reproducible notebooks and honest reporting.</p></article>
-    </div>
-    <div class="herobtns reveal"><a href="#contact" class="btn btn-primary">Start a Project <span class="arrow">→</span></a><a href="https://wa.me/923479253967" class="btn btn-ghost" target="_blank" rel="noopener noreferrer">WhatsApp Me</a></div>
-  </div>
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="channels" class="alt">
-  <div class="wrap">
-    <div class="sec-head reveal"><span class="kicker">My Channels</span><h2>Stories I publish every week</h2>
-    <p>Real channels, real published work — cinematic AI animal movies, produced end to end.</p></div>
-    <div class="channelGrid">
-      <article class="channelCard reveal">
-        <div class="channelBadge">🐘 YouTube · Animal Stories</div>
-        <h3>Wild Hearts Stories</h3>
-        <p class="channelTag">“Little animals. Big feelings.”</p>
-        <p>English emotional animal-story movies — original characters, cinematic scenes, and moral endings about love, courage, and never giving up.</p>
-        <ul class="channelList">
-          <li><a href="https://youtu.be/p5o0seUvsMw" target="_blank" rel="noopener">The Lost Baby Elephant and the River of Stars</a></li>
-          <li><a href="https://youtu.be/_2S6uqwhsg8" target="_blank" rel="noopener">The Mystery of the Crystal Dragon</a></li>
-        </ul>
-        <a class="btn btn-youtube" href="https://www.youtube.com/@WildHeartsStoriesOfficial" target="_blank" rel="noopener"><i class="fa-brands fa-youtube"></i> Watch Wild Hearts Stories</a>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="achievements" class="alt">
-  <div class="wrap">
-    <div class="kicker">08 / Achievements</div>
-    <h2 class="sectitle reveal">Milestones</h2>
-    <div class="achWrap" id="achWrap"></div>
-  </div>
-</section>
-
-<!-- SOCIAL SECTION -->
-<section id="social">
-    <div class="wrap">
-        <div class="kicker">09 / Connect</div>
-        <h2 class="sectitle reveal">Find me online</h2>
-        <p class="secintro reveal">Reach out on whichever platform is easiest — every link goes straight to a real profile.</p>
-        <div class="socialGrid" id="socialGrid"></div>
-    </div>
-</section>
-
-<!-- CONTACT SECTION -->
-<section id="contact" class="alt">
-  <div class="wrap">
-    <div class="kicker">10 / Contact</div>
-    <h2 class="sectitle reveal">Let's talk business</h2>
-    <p class="secintro reveal">Open to internships, collaborations, and freelance data/AI work. Drop a message!</p>
-    
-    <div class="contactGrid">
-      <!-- Contact Details -->
-      <div class="reveal contactInfoWrapper">
-        <div class="cinfo-item">
-          <div class="ci"><i class="fa-regular fa-envelope"></i></div>
-          <div class="ctext">
-            <div class="clabel">Email Address</div>
-            <a href="mailto:jsbbzbnx@gmail.com" class="cval contact-link">jsbbzbnx@gmail.com</a>
-          </div>
-        </div>
-        
-        <div class="cinfo-item">
-          <div class="ci"><i class="fa-brands fa-whatsapp"></i></div>
-          <div class="ctext">
-            <div class="clabel">WhatsApp</div>
-            <a href="https://wa.me/923479253967" target="_blank" rel="noopener noreferrer" class="cval contact-link">+92 347 9253967</a>
-          </div>
-        </div>
-
-        <div class="cinfo-item">
-          <div class="ci"><i class="fa-solid fa-location-dot"></i></div>
-          <div class="ctext">
-            <div class="clabel">Location</div>
-            <div class="cval">Charsadda, Khyber Pakhtunkhwa, Pakistan</div>
-          </div>
-        </div>
-
-        <div class="cinfo-item">
-          <div class="ci"><i class="fa-solid fa-graduation-cap"></i></div>
-          <div class="ctext">
-            <div class="clabel">University</div>
-            <div class="cval">Bacha Khan University Charsadda</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Premium Form -->
-      <form class="reveal contact-form" id="contactForm" novalidate>
-        <div class="formgrid">
-          <div class="form-group">
-            <label for="cf-name">Your Name</label>
-            <input type="text" id="cf-name" name="name" placeholder="John Doe" required>
-          </div>
-          <div class="form-group">
-            <label for="cf-email">Your Email</label>
-            <input type="email" id="cf-email" name="email" placeholder="john@example.com" required>
-          </div>
-          <div class="form-group full">
-            <label for="cf-subject">Subject</label>
-            <input type="text" id="cf-subject" name="subject" placeholder="Project Collaboration / Data Architecture Consultancy">
-          </div>
-          <div class="form-group full">
-            <label for="cf-message">Message</label>
-            <textarea rows="5" id="cf-message" name="message" placeholder="Tell me about your project timelines and technical requirements..." required></textarea>
-          </div>
-          <!-- honeypot: hidden from real visitors, bots tend to fill every field -->
-          <div class="form-group full" style="position:absolute; left:-9999px; opacity:0; height:0; overflow:hidden;" aria-hidden="true">
-            <label for="cf-company">Company</label>
-            <input type="text" id="cf-company" name="company" tabindex="-1" autocomplete="off">
-          </div>
-        </div>
-        <button type="submit" class="btn btn-premium" id="cf-submit">
-          <span>Send Secure Message</span>
-          <i class="fa-solid fa-paper-plane"></i>
-        </button>
-        <p class="cf-status" id="cf-status" role="status" aria-live="polite"></p>
-      </form>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div class="footGrid">
-      <a class="brand" href="#top">
-        <span class="mark"><img src="logo-4k.jpg" alt="Lihaz Ahmad logo"></span>
-        <span class="brandtext">LIHAZ<span class="brandsuffix">.me</span></span>
-      </a>
-      <div class="footlinks">
-        <a href="#about">About</a><a href="#certificates">Certificates</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-      </div>
-      <button class="backtop" onclick="document.getElementById('top').scrollIntoView({behavior:'smooth'})" aria-label="Back to top">↑</button>
-    </div>
-    <div class="copyright">© 2026 Lihaz Ahmad · BS Artificial Intelligence, BKUC. Built as a living academic archive.</div>
-  </div>
-</footer>
-
-<!-- ASK ABOUT LIHAZ WIDGET -->
-<button class="faqBtn" id="faqBtn" aria-label="Ask about Lihaz">
-  <span class="faqBtn-icon"><i class="fa-solid fa-comment-dots"></i></span>
-</button>
-<div class="faqPanel" id="faqPanel">
-  <div class="faqHead">
-    <div>Ask about Lihaz<span class="sub">Quick answers, no typing needed</span></div>
-    <button class="faqClose" id="faqClose" aria-label="Close">✕</button>
-  </div>
-  <div class="faqBody" id="faqBody"></div>
+</div></section>
+</main>
+<div class="modal" id="certModal" role="dialog" aria-modal="true" aria-label="Certificate viewer" hidden>
+<button class="menuClose" id="certClose" aria-label="Close certificate">✕</button>
+<button class="modalNav" id="certPrev" aria-label="Previous certificate">‹</button>
+<figure><img id="certImg" alt=""><figcaption id="certCaption"></figcaption></figure>
+<button class="modalNav" id="certNext" aria-label="Next certificate">›</button>
 </div>
 
-<script src="script.js"></script>
+<footer><div class="wrap footGrid">
+  <div><strong>LIHAZ.me</strong><p>Lihaz Ahmad — AI video, creative technology and machine learning.</p></div>
+  <nav aria-label="Footer"><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <div><a href="mailto:jsbbzbnx@gmail.com">jsbbzbnx@gmail.com</a><p><a href="#contact">Let’s work together →</a></p></div>
+</div><p class="copy">© <span id="year"></span> Lihaz Ahmad. All rights reserved.</p></footer>
+
+<a class="floatWa" href="https://wa.me/923479253967" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">💬</a>
+<button class="backTop" id="backTop" aria-label="Back to top">↑</button>
+<script src="script.js" defer></script>
 </body>
 </html>
