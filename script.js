@@ -19,7 +19,7 @@ const certificates = [
     category: "AI Certificates",
     thumb: "ai-for-beginners.jpeg",
     file: "ai-for-beginners.jpeg",
-    verify: "assets/certificates/ai-for-beginners.jpeg"
+    verify: "ai-for-beginners.jpeg"
   },
   {
     title: "Data Analytics and Business Intelligence",
@@ -50,7 +50,12 @@ const certificates = [
   }
 ];
 
-const projects = []; // add { title, desc, tech:[], github, demo } objects here as projects ship
+const projects = [
+  { title:"Wild Hearts Stories", desc:"English emotional animal-story YouTube channel — cinematic AI short movies with moral storytelling.", tech:["YouTube","AI Video","Storytelling"], demo:"https://www.youtube.com/@WildHeartsStoriesOfficial" },
+  { title:"Modeling-Girl", desc:"Fashion and lifestyle YouTube Shorts channel, produced with AI video tools.", tech:["YouTube Shorts","AI Video","CapCut"], demo:"https://youtube.com/@modelinggirlofficial" },
+  { title:"Healthcare AI Research", desc:"Machine-learning research on clinical prediction, model calibration, and explainability with reproducible Colab experiments.", tech:["Python","Machine Learning","Healthcare AI"] },
+  { title:"lihaz.me Portfolio", desc:"This portfolio site with a Node/Express contact backend, rate limiting, and spam honeypot.", tech:["HTML","CSS","JavaScript","Node.js"], github:"https://github.com/Lihaz-coder/Lihaz-coder.github.io", demo:"https://lihaz.me" },
+];
 
 const achievements = [
   { icon:"🎓", title:"BS AI — 6th Semester", desc:"Completed at Bacha Khan University Charsadda" },
@@ -213,12 +218,10 @@ renderSocialGrid();
 
 /* ============================================================
    CONTACT FORM — sends to the backend in /backend (server.js)
+   Deployed on Render (free tier). If the Render service name
+   differs, update this one URL to match its live address.
    ============================================================ */
-// Point this at wherever backend/server.js is running.
-// Local dev: http://localhost:4000/api/contact
-// Production: your deployed backend URL, e.g.
-//   https://lihaz-contact-backend.onrender.com/api/contact
-const CONTACT_API_URL = "http://localhost:4000/api/contact";
+const CONTACT_API_URL = "https://lihaz-contact-backend.onrender.com/api/contact";
 
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
@@ -236,6 +239,11 @@ if (contactForm) {
       company: document.getElementById('cf-company').value.trim() // honeypot
     };
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      statusEl.textContent = 'Please enter a valid email address.';
+      statusEl.className = 'cf-status err';
+      return;
+    }
     if (!payload.name || !payload.email || !payload.message) {
       statusEl.textContent = 'Please fill in your name, email, and message.';
       statusEl.className = 'cf-status err';
@@ -244,7 +252,7 @@ if (contactForm) {
 
     submitBtn.disabled = true;
     const originalLabel = submitBtn.querySelector('span').textContent;
-    submitBtn.querySelector('span').textContent = 'Sending…';
+    submitBtn.querySelector('span').textContent = 'Sending… (first message may take up to a minute)';
     statusEl.textContent = '';
     statusEl.className = 'cf-status';
 
