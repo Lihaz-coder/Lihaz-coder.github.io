@@ -25,6 +25,7 @@ const certificates = [
   {title:"AI for Beginners",org:"HP LIFE / HP Foundation · Aug 2025",img:"ai-for-beginners.jpeg"},
   {title:"Data Analytics and Business Intelligence",org:"DigiSkills.pk · Dec 2025",img:"digiskills-analytics.jpeg",verify:"https://digiskills.pk/verify"},
   {title:"Freelancer",org:"DigiSkills.pk · Dec 2025",img:"digiskills-freelancing.jpeg",verify:"https://digiskills.pk/verify"},
+  {title:"Trading",org:"DigiSkills.pk · Dec 2025",img:"trading certificate.jpeg"},
 ];
 
 const $ = s => document.querySelector(s);
@@ -49,7 +50,49 @@ document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
   b.classList.add("active");renderProjects(b.dataset.filter);
 }));
 skills.forEach(s=>$("#skillGrid").appendChild(card(`<h3>${s.title}</h3><ul>${s.items.map(i=>`<li>${i}</li>`).join("")}</ul>`)));
-certificates.forEach(c=>$("#certGrid").appendChild(card(`<img src="${c.img}" alt="${c.title} certificate" loading="lazy"><h3>${c.title}</h3><p>${c.org}</p>${c.verify?`<p style="margin-top:14px"><a href="${c.verify}" target="_blank" rel="noopener">Verify certificate →</a></p>`:""}`)));
+let certList=certificates,certIndex=0;
+function renderCerts(q=""){
+  certList=certificates.filter(c=>(c.title+" "+c.org).toLowerCase().includes(q.toLowerCase()));
+  const g=$("#certGrid");g.innerHTML=certList.length?"":"<p>No certificates match your search.</p>";
+  certList.forEach((c,i)=>{
+    const el=card(`<img src="${c.img}" alt="${c.title} certificate" loading="lazy" width="640" height="360"><h3>${c.title}</h3><p>${c.org}</p><p style="margin-top:14px"><button class="btn btn-outline" data-cert="${i}">View Certificate</button>${c.verify?` <a href="${c.verify}" target="_blank" rel="noopener">Verify →</a>`:""}</p>`);
+    g.appendChild(el);
+  });
+  observeReveals();bindTilt();
+}
+renderCerts();
+$("#certSearch").addEventListener("input",e=>renderCerts(e.target.value));
+function showCert(i){
+  certIndex=(i+certList.length)%certList.length;const c=certList[certIndex];
+  $("#certImg").src=c.img;$("#certImg").alt=c.title+" certificate";
+  $("#certCaption").textContent=c.title+" — "+c.org;
+  $("#certModal").hidden=false;document.body.style.overflow="hidden";$("#certClose").focus();
+}
+function closeCert(){$("#certModal").hidden=true;document.body.style.overflow="";}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cert]");if(b)showCert(+b.dataset.cert);});
+$("#certClose").addEventListener("click",closeCert);
+$("#certPrev").addEventListener("click",()=>showCert(certIndex-1));
+$("#certNext").addEventListener("click",()=>showCert(certIndex+1));
+addEventListener("keydown",e=>{
+  if($("#certModal").hidden)return;
+  if(e.key==="Escape")closeCert();
+  if(e.key==="ArrowLeft")showCert(certIndex-1);
+  if(e.key==="ArrowRight")showCert(certIndex+1);
+});
+/* scrollspy */
+(function(){
+  const links=[...document.querySelectorAll(".nav a")];
+  const map=new Map(links.map(a=>[a.getAttribute("href").slice(1),a]));
+  const spy=new IntersectionObserver(es=>{
+    es.forEach(e=>{
+      if(e.isIntersecting&&map.has(e.target.id)){
+        links.forEach(a=>a.classList.remove("active"));
+        map.get(e.target.id).classList.add("active");
+      }
+    });
+  },{rootMargin:"-40% 0px -55% 0px"});
+  map.forEach((a,id)=>{const s=document.getElementById(id);if(s)spy.observe(s);});
+})();
 
 /* service preselect */
 document.addEventListener("click",e=>{
