@@ -1,11 +1,15 @@
 {
   "name": "lihaz-contact-backend",
   "version": "1.0.0",
-  "description": "Contact form backend for lihaz.me — receives submissions and emails them to the site owner.",
+  "description": "Contact form backend for lihaz.me \u2014 receives submissions and emails them to the site owner.",
   "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "test": "node --test"
   },
   "dependencies": {
     "cors": "^2.8.5",

@@ -19,7 +19,7 @@ const certificates = [
     category: "AI Certificates",
     thumb: "ai-for-beginners.jpeg",
     file: "ai-for-beginners.jpeg",
-    verify: "assets/certificates/ai-for-beginners.jpeg"
+    verify: "ai-for-beginners.jpeg"
   },
   {
     title: "Data Analytics and Business Intelligence",
@@ -50,7 +50,11 @@ const certificates = [
   }
 ];
 
-const projects = []; // add { title, desc, tech:[], github, demo } objects here as projects ship
+const projects = [
+  { title:"Wild Hearts Stories", desc:"English emotional animal-story YouTube channel — cinematic AI short movies with moral storytelling.", tech:["YouTube","AI Video","Storytelling"], demo:"https://www.youtube.com/@WildHeartsStoriesOfficial" },
+  { title:"Healthcare AI Research", desc:"Independent machine-learning research exploring clinical prediction, model calibration, and explainability through reproducible Google Colab experiments.", tech:["Python","Machine Learning","Healthcare AI"] },
+  { title:"lihaz.me Portfolio", desc:"This portfolio site with a Node/Express contact backend, rate limiting, and spam honeypot.", tech:["HTML","CSS","JavaScript","Node.js"], github:"https://github.com/Lihaz-coder/Lihaz-coder.github.io", demo:"https://lihaz.me" },
+];
 
 const achievements = [
   { icon:"🎓", title:"BS AI — 6th Semester", desc:"Completed at Bacha Khan University Charsadda" },
@@ -213,12 +217,10 @@ renderSocialGrid();
 
 /* ============================================================
    CONTACT FORM — sends to the backend in /backend (server.js)
+   Deployed on Render (free tier). If the Render service name
+   differs, update this one URL to match its live address.
    ============================================================ */
-// Point this at wherever backend/server.js is running.
-// Local dev: http://localhost:4000/api/contact
-// Production: your deployed backend URL, e.g.
-//   https://lihaz-contact-backend.onrender.com/api/contact
-const CONTACT_API_URL = "http://localhost:4000/api/contact";
+const CONTACT_API_URL = "https://lihaz-contact-backend.onrender.com/api/contact";
 
 const contactForm = document.getElementById('contactForm');
 if (contactForm) {
@@ -236,6 +238,11 @@ if (contactForm) {
       company: document.getElementById('cf-company').value.trim() // honeypot
     };
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+      statusEl.textContent = 'Please enter a valid email address.';
+      statusEl.className = 'cf-status err';
+      return;
+    }
     if (!payload.name || !payload.email || !payload.message) {
       statusEl.textContent = 'Please fill in your name, email, and message.';
       statusEl.className = 'cf-status err';
@@ -244,16 +251,24 @@ if (contactForm) {
 
     submitBtn.disabled = true;
     const originalLabel = submitBtn.querySelector('span').textContent;
-    submitBtn.querySelector('span').textContent = 'Sending…';
+    submitBtn.querySelector('span').textContent = 'Sending… (first message may take up to a minute)';
     statusEl.textContent = '';
     statusEl.className = 'cf-status';
 
     try {
-      const res = await fetch(CONTACT_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 75000);
+      let res;
+      try {
+        res = await fetch(CONTACT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timeoutId);
+      }
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.ok) {
@@ -265,7 +280,9 @@ if (contactForm) {
         statusEl.className = 'cf-status err';
       }
     } catch (err) {
-      statusEl.textContent = "Couldn't reach the server. Please try again or email directly.";
+      statusEl.textContent = err.name === 'AbortError'
+        ? "The server took too long to respond. Please try again or email directly."
+        : "Couldn't reach the server. Please try again or email directly.";
       statusEl.className = 'cf-status err';
     } finally {
       submitBtn.disabled = false;

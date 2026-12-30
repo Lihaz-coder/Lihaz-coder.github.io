@@ -12,6 +12,8 @@ const rateLimit = require('express-rate-limit');
 const nodemailer = require('nodemailer');
 
 const app = express();
+// Render sits behind one proxy; trust it so rate limiting keys on the real client IP
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 4000;
 
 /* ---- config -------------------------------------------------- */
@@ -86,16 +88,22 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
     if (String(message).length > 5000) {
       return res.status(400).json({ ok: false, error: 'Message is too long.' });
     }
+    if (String(name).length > 100 || String(subject || '').length > 200 || String(email).length > 254) {
+      return res.status(400).json({ ok: false, error: 'One of the fields is too long.' });
+    }
+    // Strip CR/LF so visitor input cannot inject extra mail headers
+    const cleanName = String(name).replace(/[\r\n]+/g, ' ').trim();
+    const cleanSubject = String(subject || 'New message').replace(/[\r\n]+/g, ' ').trim();
 
-    const safeName = escapeHtml(name);
-    const safeSubject = escapeHtml(subject || 'New message from lihaz.me');
+    const safeName = escapeHtml(cleanName);
+    const safeSubject = escapeHtml(cleanSubject || 'New message from lihaz.me');
     const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
 
     await transporter.sendMail({
       from: `"lihaz.me contact form" <${process.env.SMTP_USER}>`,
       to: OWNER_EMAIL,
       replyTo: email,
-      subject: `[lihaz.me] ${subject || 'New message'} — from ${name}`,
+      subject: `[lihaz.me] ${cleanSubject || 'New message'} — from ${cleanName}`,
       html: `
         <div style="font-family:sans-serif; line-height:1.6;">
           <h2 style="margin:0 0 12px;">New contact form message</h2>
@@ -115,6 +123,10 @@ app.post('/api/contact', contactLimiter, async (req, res) => {
   }
 });
 
-app.listen(PORT, () => {
-  console.log(`Contact backend running on http://localhost:${PORT}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Contact backend running on port ${PORT}`);
+  });
+}
+
+module.exports = app;
