@@ -257,11 +257,19 @@ if (contactForm) {
     statusEl.className = 'cf-status';
 
     try {
-      const res = await fetch(CONTACT_API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 75000);
+      let res;
+      try {
+        res = await fetch(CONTACT_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+      } finally {
+        clearTimeout(timeoutId);
+      }
       const data = await res.json().catch(() => ({}));
 
       if (res.ok && data.ok) {
@@ -273,7 +281,9 @@ if (contactForm) {
         statusEl.className = 'cf-status err';
       }
     } catch (err) {
-      statusEl.textContent = "Couldn't reach the server. Please try again or email directly.";
+      statusEl.textContent = err.name === 'AbortError'
+        ? "The server took too long to respond. Please try again or email directly."
+        : "Couldn't reach the server. Please try again or email directly.";
       statusEl.className = 'cf-status err';
     } finally {
       submitBtn.disabled = false;
