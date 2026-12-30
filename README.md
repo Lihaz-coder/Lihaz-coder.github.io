@@ -52,5 +52,6 @@ quiet period can take up to a minute. The form tells visitors this.
 
 - Never commit `.env` or any password/token. `.gitignore` covers it.
 - The honeypot `company` field must stay in the form.
-- CI (`.github/workflows/ci.yml`) runs the asset check and backend tests on
-  every pull request.
+- Run `node scripts/check-assets.mjs` and `cd backend && npm test` before
+  merging. (A GitHub Actions workflow can automate this; it is not in the
+  repo yet.)
