@@ -52,7 +52,6 @@ const certificates = [
 
 const projects = [
   { title:"Wild Hearts Stories", desc:"English emotional animal-story YouTube channel — cinematic AI short movies with moral storytelling.", tech:["YouTube","AI Video","Storytelling"], demo:"https://www.youtube.com/@WildHeartsStoriesOfficial" },
-  { title:"Modeling-Girl", desc:"Fashion-focused YouTube Shorts channel, produced with AI video tools.", tech:["YouTube Shorts","AI Video","CapCut"], demo:"https://youtube.com/@modelinggirlofficial" },
   { title:"Healthcare AI Research", desc:"Independent machine-learning research exploring clinical prediction, model calibration, and explainability through reproducible Google Colab experiments.", tech:["Python","Machine Learning","Healthcare AI"] },
   { title:"lihaz.me Portfolio", desc:"This portfolio site with a Node/Express contact backend, rate limiting, and spam honeypot.", tech:["HTML","CSS","JavaScript","Node.js"], github:"https://github.com/Lihaz-coder/Lihaz-coder.github.io", demo:"https://lihaz.me" },
 ];
