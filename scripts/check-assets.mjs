@@ -12,7 +12,7 @@ for (const f of files) {
   }
   const refs = [...text.matchAll(/(?:src|href)="([^"#]+)"|(?:thumb|file|verify):\s*"([^"]+)"/g)]
     .map(m => m[1] || m[2])
-    .filter(u => u && !/^(https?:|mailto:|tel:|data:)/.test(u));
+    .filter(u => u && !u.includes('${') && !/^(https?:|mailto:|tel:|data:)/.test(u));
   for (const ref of refs) {
     const path = decodeURIComponent(ref.split('?')[0]);
     if (!existsSync(path)) {
