@@ -29,6 +29,7 @@ const certificates = [
 ];
 
 const $ = s => document.querySelector(s);
+let io;
 function card(html){const d=document.createElement("article");d.className="card tilt reveal";d.innerHTML=html;return d;}
 
 services.forEach(s=>{
@@ -123,7 +124,6 @@ menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(fal
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!menu.hidden)setMenu(false);});
 
 /* reveals */
-let io;
 function observeReveals(){
   io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("show");io.unobserve(e.target);}}),{threshold:.12});
   document.querySelectorAll(".reveal:not(.show)").forEach(el=>io.observe(el));
@@ -149,7 +149,7 @@ bindTilt();
 /* neural constellation hero canvas */
 (function(){
   const cv=$("#neural");if(!cv)return;
-  const ctx=cv.getContext("2d");
+  const ctx=cv.getContext("2d");if(!ctx)return;
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   let w,h,pts=[],raf,mouse={x:-999,y:-999};
   function size(){
