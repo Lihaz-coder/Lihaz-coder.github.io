@@ -151,3 +151,13 @@ input:focus,select:focus,textarea:focus{border-color:var(--emerald);box-shadow:0
 .filter{border-radius:999px;padding:11px 24px;font-weight:600}
 .filter.active{background:linear-gradient(135deg,var(--emerald),var(--cyan));color:#04120C;border-color:transparent}
 @media(max-width:760px){body{font-size:16px}.btn{width:100%;text-align:center}h1{font-size:2.45rem}}
+
+/* Skills + Certificates professional polish */
+#skillGrid .card,#certGrid .card{overflow:hidden}
+#skillGrid .card::before,#certGrid .card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--emerald),var(--cyan),var(--gold))}
+#skillGrid li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+#certGrid img{border-radius:14px;width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:18px}
+#certSearch{width:100%}
+.cardGrid{gap:26px}
+section{padding:96px 0}
+.kicker{letter-spacing:.28em;text-transform:uppercase;color:var(--emerald);font-weight:700;font-size:.78rem}
