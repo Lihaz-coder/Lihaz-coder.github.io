@@ -122,3 +122,32 @@ section{padding:64px 0}.nav,.header .btn{display:none}.burger{display:block}
 .socials{flex-wrap:wrap}
 
 [hidden]{display:none!important}
+
+/* === Professional Redesign v3 (user requested) === */
+:root{--bg:#05070B;--surface:rgba(255,255,255,.045);--raised:rgba(255,255,255,.07);--border:rgba(255,255,255,.11);--radius:20px}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-size:17px;letter-spacing:-.01em;background:radial-gradient(1100px 600px at 85% -10%,rgba(53,200,245,.14),transparent 60%),radial-gradient(900px 550px at -10% 25%,rgba(46,230,166,.11),transparent 60%),var(--bg)}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.02;letter-spacing:-.035em}
+h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em}
+p{color:#C7D0DC}
+.btn{border-radius:999px;padding:15px 30px;font-weight:600;letter-spacing:.01em;transition:transform .25s var(--ease),box-shadow .25s,background .25s;box-shadow:0 10px 30px rgba(46,230,166,.18)}
+.btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 18px 42px rgba(46,230,166,.32)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-outline{box-shadow:none;backdrop-filter:blur(12px)}
+.btn-outline:hover{border-color:var(--emerald);color:var(--emerald)}
+.card{border-radius:22px;padding:34px;backdrop-filter:blur(14px)}
+.card:hover{transform:translateY(-6px);border-color:rgba(46,230,166,.45);box-shadow:0 24px 55px rgba(0,0,0,.5)}
+.heroCard{border-radius:28px;box-shadow:0 35px 90px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.08)}
+.heroCard img{object-fit:cover;object-position:center 22%;filter:contrast(1.06) saturate(1.08)}
+.brand img{border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+.header{backdrop-filter:blur(18px) saturate(1.4)}
+.nav a{font-weight:500;position:relative}
+.nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:2px;width:0;background:linear-gradient(90deg,var(--emerald),var(--cyan));transition:width .3s}
+.nav a:hover::after,.nav a.active::after{width:100%}
+::selection{background:var(--emerald);color:#04120C}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:#07090D}::-webkit-scrollbar-thumb{background:linear-gradient(var(--emerald),var(--cyan));border-radius:99px}
+input,select,textarea{border-radius:14px;padding:15px 18px}
+input:focus,select:focus,textarea:focus{border-color:var(--emerald);box-shadow:0 0 0 4px rgba(46,230,166,.16);outline:none}
+.filter{border-radius:999px;padding:11px 24px;font-weight:600}
+.filter.active{background:linear-gradient(135deg,var(--emerald),var(--cyan));color:#04120C;border-color:transparent}
+@media(max-width:760px){body{font-size:16px}.btn{width:100%;text-align:center}h1{font-size:2.45rem}}
