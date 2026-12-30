@@ -610,3 +610,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .serviceCard:hover{transform:translateY(-6px) rotateX(2deg);box-shadow:0 30px 60px rgba(0,0,0,.5)}
 .heroCard,.idCard{box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08)}
 @media(prefers-reduced-motion:reduce){.channelCard:hover,.serviceCard:hover{transform:none}}
+
+/* YouTube 3D button + premium depth */
+.btn-youtube{background:linear-gradient(145deg,#ff3b30,#c40000);color:#fff!important;border:none;box-shadow:0 14px 34px rgba(255,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(0,0,0,.25);transform:translateY(0);transition:transform .25s,box-shadow .25s}
+.btn-youtube:hover{transform:translateY(-4px) scale(1.02);box-shadow:0 22px 44px rgba(255,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.25)}
+.btn-youtube:active{transform:translateY(1px)}
+.btn-youtube i{font-size:1.25em;vertical-align:-2px;margin-right:6px}
+.btn{box-shadow:0 12px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+.metaCard,.skillcol,.projCard{box-shadow:0 20px 44px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);transition:transform .3s}
+.metaCard:hover,.projCard:hover{transform:translateY(-5px)}
+.idcard{transform:perspective(1000px) rotateY(-4deg) rotateX(2deg);transition:transform .5s}
+.idcard:hover{transform:perspective(1000px) rotateY(0) rotateX(0)}
+@media(prefers-reduced-motion:reduce){.btn-youtube:hover,.metaCard:hover,.projCard:hover{transform:none}.idcard{transform:none}}
