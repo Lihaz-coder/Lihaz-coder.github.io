@@ -12,6 +12,8 @@ const rateLimit = require('express-rate-limit');
 const nodemailer = require('nodemailer');
 
 const app = express();
+// Render sits behind one proxy; trust it so rate limiting keys on the real client IP
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 4000;
 
 /* ---- config -------------------------------------------------- */
