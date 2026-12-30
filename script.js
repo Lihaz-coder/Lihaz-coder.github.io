@@ -1,5 +1,5 @@
 "use strict";
-const WEB3FORMS_ACCESS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY"; // Replace with your public Web3Forms Access Key
+const WEB3FORMS_ACCESS_KEY = "4e269eca-deb8-4c3c-a634-79dcf2dcfbbb"; // Replace with your public Web3Forms Access Key
 
 const services = [
   {icon:"🎬",title:"AI Video Production",desc:"Cinematic and realistic AI videos that tell a story and hold attention.",items:["Storytelling & animal movies","Product & promotional videos","YouTube content"],cta:"Plan a video"},
@@ -198,7 +198,7 @@ $("#contactForm").addEventListener("submit",async e=>{
   status.className="formStatus";status.textContent="";
   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),75000);
   try{
-    if(WEB3FORMS_ACCESS_KEY==="YOUR_WEB3FORMS_ACCESS_KEY")throw new Error("Contact form is being set up.");
+    if(WEB3FORMS_ACCESS_KEY==="4e269eca-deb8-4c3c-a634-79dcf2dcfbbb")throw new Error("Contact form is being set up.");
     const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:ctrl.signal,
       body:JSON.stringify({access_key:WEB3FORMS_ACCESS_KEY,name:data.name,email:data.email,subject:`[${data.service}] ${data.subject}`,message:data.message,botcheck:data.company?"spam":""})});
     const body=await res.json().catch(()=>({}));
