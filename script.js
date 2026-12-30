@@ -1,5 +1,5 @@
 "use strict";
-const CONTACT_API_URL = "https://lihaz-contact-backend.onrender.com/api/contact";
+const WEB3FORMS_ACCESS_KEY = "4e269eca-deb8-4c3c-a634-79dcf2dcfbbb"; // Replace with your public Web3Forms Access Key
 
 const services = [
   {icon:"🎬",title:"AI Video Production",desc:"Cinematic and realistic AI videos that tell a story and hold attention.",items:["Storytelling & animal movies","Product & promotional videos","YouTube content"],cta:"Plan a video"},
@@ -194,14 +194,15 @@ $("#contactForm").addEventListener("submit",async e=>{
   const fail=m=>{status.textContent=m;status.className="formStatus error";};
   if(!data.name.trim()||!data.subject.trim()||!data.message.trim())return fail("Please complete all fields.");
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))return fail("Please enter a valid email address.");
-  btn.disabled=true;btn.textContent="Sending… (first send may take up to a minute)";
+  btn.disabled=true;btn.textContent="Sending…";
   status.className="formStatus";status.textContent="";
   const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),75000);
   try{
-    const res=await fetch(CONTACT_API_URL,{method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl.signal,
-      body:JSON.stringify({name:data.name,email:data.email,subject:`[${data.service}] ${data.subject}`,message:data.message,company:data.company})});
+    if(WEB3FORMS_ACCESS_KEY==="4e269eca-deb8-4c3c-a634-79dcf2dcfbbb")throw new Error("Contact form is being set up.");
+    const res=await fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},signal:ctrl.signal,
+      body:JSON.stringify({access_key:WEB3FORMS_ACCESS_KEY,name:data.name,email:data.email,subject:`[${data.service}] ${data.subject}`,message:data.message,botcheck:data.company?"spam":""})});
     const body=await res.json().catch(()=>({}));
-    if(!res.ok)throw new Error(body.error||"Sending failed.");
+    if(!res.ok||!body.success)throw new Error(body.message||"Sending failed.");
     status.textContent="Message sent successfully. Thank you — I will reply soon.";
     form.reset();
   }catch(err){
