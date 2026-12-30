@@ -120,3 +120,5 @@ section{padding:64px 0}.nav,.header .btn{display:none}.burger{display:block}
 .modal figcaption{color:var(--muted);margin-top:14px}
 .modalNav{background:var(--raised);color:var(--text);border:1px solid var(--border);width:48px;height:48px;border-radius:50%;font-size:1.5rem;cursor:pointer}
 .socials{flex-wrap:wrap}
+
+[hidden]{display:none!important}
